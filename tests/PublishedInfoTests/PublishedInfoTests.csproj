@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    GetPublished response parsing. Plain console + a tiny assert harness (no xUnit/NUnit):
+    run this project with dotnet run; exit code 0 = all green. net48 because the
+    library's main consumers load it into Windows PowerShell 5.1 (.NET Framework).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\AcuPower.CustomizationTools.csproj" />
+  </ItemGroup>
+
+</Project>

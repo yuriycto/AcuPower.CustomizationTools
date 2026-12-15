@@ -205,7 +205,7 @@ REST client for Acumatica's CustomizationApi endpoints.
 | `GetProject(name)` | Download a project as ZIP bytes |
 | `Delete(name)` | Delete a customization project |
 | `UnpublishAll(tenantMode)` | Unpublish all projects |
-| `GetPublished()` | List currently published projects |
+| `GetPublished()` | List currently published projects: `ProjectNames` (empty when none), plus `Projects` and the merged `Items` (`Key`, `Type`) |
 
 `ImportAndPublish` handles app pool restarts during publishing with automatic retry logic (default: 15-second poll interval, 30-minute timeout).
 
@@ -251,8 +251,10 @@ AcuPower.CustomizationTools/
 │   └── LogEntry.cs                      # Import/publish result DTOs + TenantMode enum
 ├── Package/
 │   └── CustomizationPackageBuilder.cs   # ZIP assembly
-└── PowerShell/
-    └── CmdletHelpers.cs                 # AcumaticaCst static helpers
+├── PowerShell/
+│   └── CmdletHelpers.cs                 # AcumaticaCst static helpers
+└── tests/
+    └── PublishedInfoTests/              # GetPublished response parsing (dotnet run; exit 0 = pass)
 ```
 
 ## License
